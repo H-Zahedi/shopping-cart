@@ -51,49 +51,54 @@ const basketProductsContainer = $.querySelector(".cart-items");
 const removeAllProductsBtn = $.querySelector("#remove-all-products");
 const cartTotalPriceElem = $.querySelector(".cart-total-price");
 
+let productsFragment = $.createDocumentFragment()
+
 allProducts.forEach(function (product) {
-  // let productContainer = $.createElement('div')
-  // productContainer.classList.add('shop-item')
+  let productContainer = $.createElement('div')
+  productContainer.classList.add('shop-item')
 
-  // let productTitleSpan = $.createElement('span')
-  // productTitleSpan.classList.add('shop-item-title')
-  // productTitleSpan.innerHTML = product.title
+  let productTitleSpan = $.createElement('span')
+  productTitleSpan.classList.add('shop-item-title')
+  productTitleSpan.innerHTML = product.title
 
-  // let productImageElem = $.createElement('img')
-  // productImageElem.classList.add('shop-item-image')
-  // productImageElem.setAttribute('src', product.img)
+  let productImageElem = $.createElement('img')
+  productImageElem.classList.add('shop-item-image')
+  productImageElem.setAttribute('src', product.img)
 
-  // let productDetailsContainer = $.createElement('div')
-  // productDetailsContainer.classList.add('shop-item-details')
+  let productDetailsContainer = $.createElement('div')
+  productDetailsContainer.classList.add('shop-item-details')
 
-  // let productPriceSpan = $.createElement('span')
-  // productPriceSpan.innerHTML = product.price
-  // productPriceSpan.classList.add('shop-item-price')
+  let productPriceSpan = $.createElement('span')
+  productPriceSpan.innerHTML = product.price
+  productPriceSpan.classList.add('shop-item-price')
 
-  // let productAddButton = $.createElement('button')
-  // productAddButton.innerHTML = 'ADD TO CART'
-  // productAddButton.classList = 'btn btn-primary shop-item-button'
-  // productAddButton.addEventListener('click', function () {
-  //     addProductToBasketArray(product.id)
-  // })
+  let productAddButton = $.createElement('button')
+  productAddButton.innerHTML = 'ADD TO CART'
+  productAddButton.classList = 'btn btn-primary shop-item-button'
+  productAddButton.addEventListener('click', function () {
+      addProductToBasketArray(product.id)
+  })
 
-  // productDetailsContainer.append(productPriceSpan, productAddButton)
-  // productContainer.append(productTitleSpan, productImageElem, productDetailsContainer)
-  // shopItemsContainer.append(productContainer)
+  productDetailsContainer.append(productPriceSpan, productAddButton)
+  productContainer.append(productTitleSpan, productImageElem, productDetailsContainer)
 
-  shopItemsContainer.insertAdjacentHTML(
-    "beforeend",
-    '<div class= "shop-item"><span class= "shop-item-title"> ' +
-      product.title +
-      '</span><img class="shop-item-image" src="' +
-      product.img +
-      '"><div class="shop-item-details"><span class="shop-item-price>"' +
-      product.price +
-      '</span><button class="btn btn-primary shop-item-button" onclick="addProductToBasketArray(' +
-      product.id +
-      ')">ADD TO CART</button></div></div>'
-  );
+  productsFragment.append(productContainer)
+
+  // shopItemsContainer.insertAdjacentHTML(
+  //   "beforeend",
+  //   '<div class= "shop-item"><span class= "shop-item-title"> ' +
+  //     product.title +
+  //     '</span><img class="shop-item-image" src="' +
+  //     product.img +
+  //     '"><div class="shop-item-details"><span class="shop-item-price>"' +
+  //     product.price +
+  //     '</span><button class="btn btn-primary shop-item-button" onclick="addProductToBasketArray(' +
+  //     product.id +
+  //     ')">ADD TO CART</button></div></div>'
+  // );
 });
+
+  shopItemsContainer.append(productsFragment)
 
 function addProductToBasketArray(productId) {
   let productInBasket = userBasket.find((p) => p.id === productId);
